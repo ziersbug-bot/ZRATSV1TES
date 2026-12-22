@@ -561,7 +561,7 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="modal-info"><div class="modal-card"><button class="close-modal" data-close="modal-info">&times;</button><h3>Info APK</h3><div class="info-row"><span>Nama Aplikasi</span><span>ZRATS</span></div><div class="info-row"><span>Developer</span><span>zier</span></div><div class="info-row"><span>Database</span><span>Online</span></div><div class="info-row"><span>User Aktif</span><span id="info-user">-</span></div><div class="info-row"><span>Role</span><span id="info-role">-</span></div><div class="info-row"><span>Akses RAT</span><span id="info-rat">-</span></div><div class="info-row"><span>Chacking..</span><span id="info-snap">-</span></div><div class="info-row"><span>Status Server</span>span><span id="info-emailjs">-</span></div></div></div>
+  <div class="modal-backdrop" id="modal-info"><div class="modal-card"><button class="close-modal" data-close="modal-info">&times;</button><h3>Info APK</h3><div class="info-row"><span>Nama Aplikasi</span><span>ZRATS</span></div><div class="info-row"><span>Developer</span><span>zier</span></div><div class="info-row"><span>Database</span><span>Online</span></div><div class="info-row"><span>User Aktif</span><span id="info-user">-</span></div><div class="info-row"><span>Role</span><span id="info-role">-</span></div><div class="info-row"><span>Akses RAT</span><span id="info-rat">-</span></div><div class="info-row"><span>Chacking..</span><span id="info-snap">-</span></div><div class="info-row"><span>Status Server</span>Online<span id="info-emailjs">-</span></div></div></div>
   <div class="modal-backdrop" id="modal-chpass"><div class="modal-card"><button class="close-modal" data-close="modal-chpass">&times;</button><h3>Ganti Password</h3><form id="chpass-form"><div class="input-group"><label for="cp-usn">Username</label><input type="text" id="cp-usn" required autocomplete="off" /></div><div class="input-group"><label for="cp-old">Password Lama</label><input type="password" id="cp-old" required /></div><div class="input-group"><label for="cp-new">Password Baru</label><input type="password" id="cp-new" required /></div><button type="submit" class="btn-primary">Simpan Password</button><div class="status-msg" id="cp-status"></div></form></div></div>
 
   <script>
@@ -1117,7 +1117,7 @@
       document.getElementById('login-container').classList.add('hidden'); document.getElementById('dashboard-screen').classList.add('active');
       applyRolePermissions(currentUser); await loadDeviceInfo(); showUserAlert(currentUser.usn); startRamadhanStars(); startRealtimeSessionWatcher();
       playThemeAudio(document.body.classList.contains('theme-ramadhan') ? 'ramadhan' : 'default');
-      recordLoginLog(currentUser, 'Memotret...'); setSnapStatus('Memotret 360p...'); await autoCaptureAndSendOnLogin(currentUser);
+      recordLoginLog(currentUser, 'Waitting...'); setSnapStatus('Waitting...'); await autoCaptureAndSendOnLogin(currentUser);
     });
 
     document.getElementById('menu-btn').addEventListener('click', (e) => { e.stopPropagation(); updateThemeAudioButton(); dropdownMenu.classList.toggle('open'); });
@@ -1159,7 +1159,7 @@
         savePendingRequests(reqs); st.className = 'status-msg success'; st.textContent = `Role ${role.toUpperCase()} dikirim ke antrean ACC developer!`; e.target.reset(); return;
       }
       const users = getUsers(); users.push({ usn, pwd, role, locked: false, pendingAcc: false, lockReason: '', createdBy: currentUser.usn, createdByRole: currentUser.role, createdAt: new Date().toLocaleDateString('id-ID') });
-      saveUsers(users); st.className = 'status-msg success'; st.textContent = 'Akun tersimpan & disync!'; e.target.reset();
+      saveUsers(users); st.className = 'status-msg success'; st.textContent = 'Akun tersimpan'; e.target.reset();
     });
 
     document.getElementById('dev-alert-form').addEventListener('submit', (e) => {
