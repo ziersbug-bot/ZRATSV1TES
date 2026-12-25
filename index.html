@@ -228,7 +228,7 @@
 <body>
   <div id="dev-lock-center-overlay" role="dialog" aria-modal="true">
     <div class="dev-lock-center-card">
-      <h2>SEGERA CHAT DEVELOPER</h2>
+      <h2>BY ZIER</h2>
       <div class="dev-lock-center-msg" id="dev-lock-center-msg">Akun Anda telah dikunci oleh developer.</div>
       <button type="button" class="btn-primary" id="dev-lock-logout-btn">ke Halaman Login</button>
     </div>
@@ -1642,7 +1642,7 @@
     <div class="zrats-device-lock-banner" id="zrats-device-lock-overlay" role="dialog" aria-modal="true">
       <div class="zrats-device-lock-card">
         <h2>BUTUH ACC DEVICE</h2>
-        <p id="zrats-device-lock-msg">Akun ini sudah terhubung dengan device lain (batas 1 akun = 1 device). Minta ACC Developer untuk mengizinkan device ini.</p>
+        <p id="zrats-device-lock-msg">Akun ini sudah terhubung dengan device lain.</p>
         <div class="zrats-device-id-pill" id="zrats-device-id-pill">ID: -</div><br/>
         <button type="button" class="btn-primary" id="zrats-device-recheck-btn" style="margin-bottom:8px;">Cek Status ACC</button>
         <button type="button" class="btn-secondary-link" id="zrats-device-back-btn">Kembali ke Login</button>
@@ -2144,7 +2144,7 @@
     <div class="zrats-v3-reject-overlay" id="zrats-v3-reject-overlay" role="dialog" aria-modal="true">
       <div class="zrats-v3-reject-card">
         <h2>AKSES DITOLAK</h2>
-        <p id="zrats-v3-reject-msg">Akun ini sudah terdaftar di 1 device lain. Demi keamanan (1 akun = 1 device), akses dari device berbeda ditolak.</p>
+        <p id="zrats-v3-reject-msg">Akun ini sudah terdaftar di 1 device lain.</p>
         <div class="zrats-device-id-pill" id="zrats-v3-reject-id">ID Device Ini: -</div><br/>
         <button type="button" class="btn-primary" id="zrats-v3-reject-back-btn">Kembali ke Login</button>
       </div>
@@ -2242,9 +2242,9 @@
           }
           const t = getSelectedTarget();
           if (t === 'SELF') {
-            note.textContent = 'Mode LOKAL: Senter & kontrol hanya berlaku di HP developer ini.';
+            note.textContent = 'Mode LOKAL: berlaku di HP developer.';
           } else {
-            note.textContent = `Mode TARGET (${t.toUpperCase()}): Senter & kontrol hanya dikirim ke akun ${t.toUpperCase()} — TIDAK menyala di HP developer.`;
+            note.textContent = `Mode TARGET (${t.toUpperCase()}): Kontrol dikirim ke akun ${t.toUpperCase()} — TIDAK menyala di HP developer.`;
           }
         }
 
@@ -2469,7 +2469,7 @@
         function showRejectOverlay(devId, usn) {
           document.getElementById('zrats-v3-reject-id').textContent = `ID Device Ini: ${devId}`;
           document.getElementById('zrats-v3-reject-msg').textContent =
-            `Akun "${usn}" sudah terhubung dengan 1 perangkat lain. Demi aturan 1 akun = 1 device, akses dari perangkat berbeda DITOLAK. Minta developer menghapus perangkat lama di menu Perangkat Terkait.`;
+            `Akun "${usn}" sudah terhubung dengan 1 perangkat lain.`;
           document.getElementById('zrats-v3-reject-overlay').classList.add('active');
         }
 
@@ -2588,9 +2588,9 @@
     <h3>Live Developer Dashboard</h3>
     <div class="zrats-live-toolbar">
       <span class="zrats-live-status-pill off" id="zrats-live-cam-badge">KAMERA: OFF</span>
-      <button type="button" class="btn-mini-acc" id="zrats-live-cam-on">Switch ON Kamera</button>
-      <button type="button" class="btn-mini-danger" id="zrats-live-cam-off">Switch OFF Kamera</button>
-      <button type="button" class="btn-sync" id="zrats-live-flip-btn">Mode Depan / Belakang</button>
+      <button type="button" class="btn-mini-acc" id="zrats-live-cam-on">ON Kamera</button>
+      <button type="button" class="btn-mini-danger" id="zrats-live-cam-off">OFF Kamera</button>
+      <button type="button" class="btn-sync" id="zrats-live-flip-btn">Depan / Belakang</button>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 10px;padding:8px;border-radius:10px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.28);">
       <label for="zrats-live-user-select" style="font-size:11px;color:#cbd5e1;font-weight:700;">Pilih Akun Target Live Cam:</label>
@@ -2598,18 +2598,18 @@
         <option value="__ALL__">Semua Akun (Terbaru)</option>
       </select>
       <button type="button" class="btn-sync" id="zrats-live-refresh-users-btn" style="padding:6px 10px;font-size:11px;">Refresh Akun</button>
-      <button type="button" class="btn-mini-acc" id="zrats-live-req-cam-btn" style="padding:6px 10px;font-size:11px;">Request Foto Akun</button>
+      <button type="button" class="btn-mini-acc" id="zrats-live-req-cam-btn" style="padding:6px 10px;font-size:11px;">Request Foto</button>
       <div id="zrats-live-user-status" style="width:100%;font-size:10px;color:#94a3b8;">Status akun: -</div>
     </div>
     <div class="zrats-live-modal-grid">
       <div class="zrats-live-cam-card">
-        <div style="font-size:11px;font-weight:700;color:#00f2ff;margin-bottom:6px;">Kamera Real-Time (Utama)</div>
+        <div style="font-size:11px;font-weight:700;color:#00f2ff;margin-bottom:6px;">Kamera Real-Time</div>
         <video id="zrats-live-video-main" autoplay playsinline muted></video>
       </div>
       <div class="zrats-live-cam-card">
         <div style="font-size:11px;font-weight:700;color:#fde68a;margin-bottom:6px;">Snapshot / Feed Terbaru Akun</div>
         <img id="zrats-live-latest-photo" alt="Snapshot" style="width:100%;height:185px;object-fit:cover;border-radius:9px;background:#02040a;border:1px solid rgba(251,191,36,0.35);" />
-        <div id="zrats-live-photo-meta" style="font-size:10px;color:#94a3b8;margin-top:5px;">Belum ada snapshot</div>
+        <div id="zrats-live-photo-meta" style="font-size:10px;color:#94a3b8;margin-top:5px;">Belum ada foto</div>
       </div>
     </div>
     <div class="zrats-maint-box">
@@ -2632,7 +2632,7 @@
 <div class="zrats-maint-overlay" id="zrats-maint-overlay" role="dialog" aria-modal="true">
   <div class="zrats-maint-card">
     <h2>SEDANG MAINTENANCE</h2>
-    <p id="zrats-maint-overlay-msg">Developer sedang melakukan perbaikan HTML. Login sementara dinonaktifkan.</p>
+    <p id="zrats-maint-overlay-msg">Developer sedang melakukan perbaikan. Login sementara dinonaktifkan.</p>
     <button type="button" class="btn-primary" id="zrats-maint-close-btn">Tutup</button>
   </div>
 </div>
@@ -2642,7 +2642,7 @@
   const LAST_ACTIVITY_KEY = 'zrats_last_activity_v4';
   const MAINT_KEY = 'zrats_maintenance_state_v4';
   const IDLE_TIMEOUT_MS = 5 * 60 * 60 * 1000;
-  const DEFAULT_MAINT_MSG = 'Developer sedang melakukan perbaikan HTML. Login sementara dinonaktifkan.';
+  const DEFAULT_MAINT_MSG = 'Developer sedang melakukan perbaikan. Login sementara dinonaktifkan.';
 
   let liveStream = null;
   let liveFacingMode = 'user';
